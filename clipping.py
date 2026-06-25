@@ -9,7 +9,7 @@ def get_video_metadata(video_path): #use to get the metadata of the video
     Uses FFprobe to extract chapters and creation time of the video instantly
     """
     print(f" Reading metadata for {video_path}...")
-    cmd = (
+    cmd : str = (
         f'ffprobe -v error -show_chapters -show_entries format=tags=creation_time '
         f'-of json "{video_path}"'
     )
@@ -19,7 +19,7 @@ def get_video_metadata(video_path): #use to get the metadata of the video
 
 #main automation fuction, it triggers get_video_metadata as well. 
 def split_and_name_lectures(video_path, excel_path=None): 
-    metadata = get_video_metadata(video_path)
+    metadata : dict = get_video_metadata(video_path)
     
     # Extract the date the video was actually recorded by Zoom
     creation_time_str = metadata.get("format", {}).get("tags", {}).get("creation_time", "")
